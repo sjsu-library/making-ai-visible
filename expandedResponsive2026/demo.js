@@ -144,7 +144,6 @@ $(document).ready(function () {
   //this function creates the datatable and selects configuration options
   var oTable = $('#data-table-container').DataTable({
     responsive: true,
-    autoWidth: false,
     scrollY: '700px',
     buttons: [],
     pageLength: 100,
@@ -304,6 +303,7 @@ $(document).ready(function () {
       filterButtons();
       setupFilterButtons();
       updateToolsCount();
+      oTable.columns.adjust().responsive.recalc();
     },
     //this functionruns after each row is created - used here to add CSS classes for styling based on cell content
     'createdRow': function (row, data, dataIndex) {
@@ -318,6 +318,10 @@ $(document).ready(function () {
   });
 
   $(window).on('load', function () {
+    oTable.columns.adjust().responsive.recalc();
+  });
+
+  $(window).on('resize', function () {
     oTable.columns.adjust().responsive.recalc();
   });
 
