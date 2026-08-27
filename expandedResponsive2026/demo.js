@@ -4,9 +4,9 @@ $(document).ready(function () {
   // configure table columns
   function createTableColumns() {
     var tableColumns = [
-      { 'data': 'displayName', 'title': 'Database Vendor / Publisher', 'className': 'all displayName', "defaultContent": "" },
-      { 'data': 'productName', 'title': 'AI Tool Name (with Access Link)', 'className': 'all productName', "defaultContent": "" },
-      { 'data': 'aiTypes', 'title': 'AI Functionality', 'className': 'all aiTypes', "defaultContent": "" },
+      { 'data': 'displayName', 'title': 'Database Vendor / Publisher', 'className': 'displayName', "defaultContent": "" },
+      { 'data': 'productName', 'title': 'AI Tool Name (with Access Link)', 'className': 'productName', "defaultContent": "" },
+      { 'data': 'aiTypes', 'title': 'AI Functionality', 'className': 'aiTypes', "defaultContent": "" },
       { 'data': 'aiPolicyAndDocumentationLinks', 'title': 'AI Policy & Documentation Links', 'className': 'aiPolicyAndDocumentation', "defaultContent": "" },
       { 'data': 'thirdPartyAIUsage', 'title': 'Third Party AI Usage Disclosure', 'className': 'thirdPartyAIUsage', "defaultContent": "" },
       { 'data': 'thirdPartyAIProviders', 'title': 'Third Party AI Provider(s)', 'className': 'thirdPartyAIProviders', "defaultContent": "" },
