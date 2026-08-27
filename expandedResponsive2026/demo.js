@@ -7,12 +7,12 @@ $(document).ready(function () {
       { 'data': 'displayName', 'title': 'Database Vendor / Publisher', 'className': 'all displayName', "defaultContent": "" },
       { 'data': 'productName', 'title': 'AI Tool Name (with Access Link)', 'className': 'all productName', "defaultContent": "" },
       { 'data': 'aiTypes', 'title': 'AI Functionality', 'className': 'all aiTypes', "defaultContent": "" },
-      { 'data': 'aiPolicyAndDocumentationLinks', 'title': 'AI Policy & Documentation Links', 'className': 'none aiPolicyAndDocumentation', "defaultContent": "" },
-      { 'data': 'thirdPartyAIUsage', 'title': 'Third Party AI Usage Disclosure', 'className': 'none thirdPartyAIUsage', "defaultContent": "" },
-      { 'data': 'thirdPartyAIProviders', 'title': 'Third Party AI Provider(s)', 'className': 'none thirdPartyAIProviders', "defaultContent": "" },
-      { 'data': 'useResourceWithoutAI', 'title': 'Can I use this resource without using AI? (Beta)', 'className': 'none reuseResourceWithoutAI', "defaultContent": "" },
-      { 'data': 'modelTrainOnData', 'title': 'Does the model train on my data?', 'className': 'none modelTrainOnData', "defaultContent": "" },
-      { 'data': 'dataRetained', 'title': 'Is my data retained?', 'className': 'none dataRetained', "defaultContent": "" },
+      { 'data': 'aiPolicyAndDocumentationLinks', 'title': 'AI Policy & Documentation Links', 'className': 'aiPolicyAndDocumentation', "defaultContent": "" },
+      { 'data': 'thirdPartyAIUsage', 'title': 'Third Party AI Usage Disclosure', 'className': 'thirdPartyAIUsage', "defaultContent": "" },
+      { 'data': 'thirdPartyAIProviders', 'title': 'Third Party AI Provider(s)', 'className': 'thirdPartyAIProviders', "defaultContent": "" },
+      { 'data': 'useResourceWithoutAI', 'title': 'Can I use this resource without using AI? (Beta)', 'className': 'reuseResourceWithoutAI', "defaultContent": "" },
+      { 'data': 'modelTrainOnData', 'title': 'Does the model train on my data?', 'className': 'modelTrainOnData', "defaultContent": "" },
+      { 'data': 'dataRetained', 'title': 'Is my data retained?', 'className': 'dataRetained', "defaultContent": "" },
     ];
     return tableColumns;
   }
