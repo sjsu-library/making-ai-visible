@@ -141,6 +141,22 @@ table.dataTable td.COMPLETED {
 .dataTables_filter input {
   width: 600px !important;
 }
+
+@media (max-width: 768px) {
+  #data-table-container {
+    table-layout: fixed;
+    width: 100% !important;
+  }
+
+  #data-table-container thead th:nth-child(-n+3),
+  #data-table-container tbody td:nth-child(-n+3) {
+    width: 33.333% !important;
+    max-width: 33.333%;
+    overflow-wrap: anywhere;
+    word-break: break-word;
+  }
+}
+
 .filters-container {
   margin: 25px 0;
   padding: 20px;
