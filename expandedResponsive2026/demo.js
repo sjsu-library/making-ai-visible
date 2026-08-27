@@ -145,6 +145,7 @@ $(document).ready(function () {
   var oTable = $('#data-table-container').DataTable({
     responsive: true,
     autoWidth: false,
+    scrollY: '700px',
     buttons: [],
     pageLength: 100,
     //get the data via AJAX from Google Sheets
