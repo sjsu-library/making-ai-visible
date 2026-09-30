@@ -126,7 +126,7 @@ $(document).ready(function () {
               return "<span style='margin-bottom: 2px' class='badge rounded-pill " + cls + "'>" + c + "</span>";
             }).join('<br>') : '',
             releaseType: row['Release Type'] || '',
-            toolDescription: row['Tool Description (Vendor-Provided)'] || '',
+            toolDescription: row['Tool Description'] || '',
             policyLinks: (function(){
               var raw = row['AI Policy & Documentation Links'] || '';
               if(!raw) return '';
