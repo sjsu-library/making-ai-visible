@@ -11,9 +11,11 @@ The dynamic tables or "dashboards" use lightweight web technologies, including H
 
 ## About the Making AI Visible Initiative
 
-These tables support the [Making AI Visible: Vendor Policies and Practices initiative](https://library.sjsu.edu/aitools), maintained by the San José State University Library. The initiative documents AI functionality and vendor practices in licensed databases and electronic resources, including user choice, third-party AI providers, data handling, and model training disclosures.
+[Making AI Visible: Vendor Policies and Practices](https://library.sjsu.edu/aitools) is a San José State University Library initiative designed to increase transparency around the integration of AI in library electronic resources and empower users to make informed decisions about the tools available to them.
 
-The DataTable is provided for informational purposes and does not imply endorsement by the SJSU Library or San José State University.
+The initiative examines AI functionality, vendor policies, user choice, third-party AI providers, data handling, and model training practices. It makes this information publicly accessible through searchable and filterable tables.
+
+The information presented is intended to support informed decision-making and does not constitute an endorsement of any vendor or AI tool by the SJSU Library or San José State University.
 
 ## Project Team
 
