@@ -27,24 +27,24 @@ The information presented is intended to support informed decision-making and do
 
 - [About the Making AI Visible Initiative](#about-the-making-ai-visible-initiative)
 - [Project Team](#project-team)
-- [Dashboards](#dashboards)
+- [Interactive Tables](#interactive-tables)
 - [Live Implementations and Potential Applications](#live-implementations-and-potential-applications)
-- [Repository structure](#repository-structure)
-- [Prepare a spreadsheet](#prepare-a-spreadsheet)
-- [Replicate the dashboard for an institution](#replicate-the-dashboard-for-an-institution)
+- [Repository Structure](#repository-structure)
+- [Prepare a Spreadsheet](#prepare-a-spreadsheet)
+- [Adapt the Tables for Your Institution](#adapt-the-tables-for-your-institution)
 - [Deploy](#deploy)
-- [Optional: Preview locally](#optional-preview-locally)
-- [Spreadsheet maintenance](#spreadsheet-maintenance)
-- [Data and privacy](#data-and-privacy)
+- [Optional: Preview Locally](#optional-preview-locally)
+- [Spreadsheet Maintenance](#spreadsheet-maintenance)
+- [Data and Privacy](#data-and-privacy)
 - [Citation and Attribution](#citation-and-attribution)
 - [Acknowledgments](#acknowledgments)
 
-## Dashboards
+## Interactive Tables
 
-| Dashboard | Source Code | Live Dashboard | Purpose |
+| Table | Source Code | Live Implementation | Purpose |
 | --- | --- | --- | --- |
-| Vendor descriptions and AI types | [View source](vendor-tool-description-type-table/) | [View dashboard](https://library.sjsu.edu/explore-ai-tools) | Shows vendors, AI tools, access links, tool descriptions, and AI types. |
-| Functionality and governance | [View source](vendor-tool-functionality-policy-thirdpartydisclosure-datatraining-retention/) | [View dashboard](https://library.sjsu.edu/aitools) | Shows AI functionality, policy links, third-party providers, model training, and data retention practices. |
+| Vendor descriptions and AI types | [View source](vendor-tool-description-type-table/) | [View table](https://library.sjsu.edu/explore-ai-tools) | Displays vendors, AI tools, access links, tool descriptions, and AI types. |
+| Functionality and governance | [View source](vendor-tool-functionality-policy-thirdpartydisclosure-datatraining-retention/) | [View table](https://library.sjsu.edu/aitools) | Displays AI functionality, vendor policies, third-party providers, user choice, model training, and data retention practices. |
 
 Both dashboards share the formatting helpers in [`demo-utils.js`](demo-utils.js).
 
