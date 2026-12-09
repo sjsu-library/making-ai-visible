@@ -12,7 +12,7 @@ The dashboards use lightweight web technologies, including HTML, CSS, JavaScript
 
 These dashboards support the [Making AI Visible: Vendor Policies and Practices initiative](https://library.sjsu.edu/aitools), maintained by the San José State University Library. The initiative documents AI functionality and vendor practices in licensed databases and electronic resources, including user choice, third-party AI providers, data handling, and model training disclosures.
 
-The initiative helps library users compare how AI features affect research and consider whether AI-generated information should be used and verified critically. The original SJSU dashboard is provided for informational purposes and does not imply endorsement by the SJSU Library or San José State University.
+The dashboard is provided for informational purposes and does not imply endorsement by the SJSU Library or San José State University.
 
 ## Project Team
 
@@ -47,8 +47,8 @@ Both dashboards share the formatting helpers in [`demo-utils.js`](demo-utils.js)
 
 ## Live Implementations and Potential Applications
 
-- [Making AI Visible: Vendor Policies and Practices](https://library.sjsu.edu/aitools) documents AI functionality and vendor practices in SJSU Library databases and electronic resources.
-- [SJSU Library DEI Accountability Dashboard](https://library.sjsu.edu/diversity/dashboard) demonstrates the spreadsheet-driven format for diversity, equity, and inclusion accountability work.
+- [Making AI Visible: Vendor Policies and Practices](https://library.sjsu.edu/aitools) : Documents and filters AI functionality and vendor practices in SJSU Library databases and electronic resources.
+- [SJSU Library DEI Accountability Dashboard](https://library.sjsu.edu/diversity/dashboard) : Demonstrates another application of the spreadsheet-driven approach for institutional reporting and accountability in diversity, equity, and inclusion initiatives.
 
 The Google Sheets-driven approach can be adapted for other library initiatives that require transparent, periodically reviewed records. Institutions may replace the data fields and badge categories with subjects such as accessibility practices, open access options, collection priorities, or other policy criteria.
 
@@ -260,8 +260,8 @@ Only use values and links appropriate for public publication. Verify the spreads
 
 ## Citation and Attribution
 
-Institutions that reuse or adapt these dashboards are encouraged to acknowledge the original [Making AI Visible initiative](https://library.sjsu.edu/aitools) and link to this [GitHub repository](https://github.com/sjsu-library/making-ai-visible).
+Institutions that reuse or adapt these dashboards are encouraged to acknowledge the original [Making AI Visible initiative](https://library.sjsu.edu/aitools).
 
 ## Acknowledgments
 
-Christina Mune provided strategic guidance and administrative support. Mike Meth provided institutional leadership and support. Nick Szydlowski consulted on the original DataTables implementation. The SJSU Library Anti-Racism Assessment Group contributed to the [DEI Accountability Dashboard](https://library.sjsu.edu/diversity/dashboard), a related implementation of this spreadsheet-driven approach.
+Special thanks to Christina Mune and Mike Meth for their leadership, guidance, and support of the Making AI Visible initiative, and to Nick Szydlowski for his technical consultation on the original DataTables implementation.
