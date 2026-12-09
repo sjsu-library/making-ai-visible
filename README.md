@@ -1,78 +1,211 @@
-# AI Vendor Accountability Dashboard
+# AI Vendor Accountability Dashboards
 
-This project is a lightweight DataTables-based dashboard for tracking AI tools and vendors across a set of accountability criteria. It pulls data from Google Sheets, renders it in a searchable table, and color-codes key fields to make policy and usage status easier to scan.
+This repository contains lightweight, DataTables-based dashboards for making AI tools and vendors more visible to library staff and users. The dashboards read rows from Google Sheets, normalize the spreadsheet values, and display searchable, filterable, badge-style reports.
 
-## What this project does
+The project is framework-free: it uses HTML, CSS, JavaScript, jQuery, Bootstrap, DataTables, and Papa Parse.
 
-- Loads vendor/tool information from Google Sheets
-- Displays the data in a responsive DataTable
-- Shows fields such as:
-  - Database Vendor / Publisher
-  - AI Tool Name (with access link)
-  - AI functionality type
-  - Third-party AI usage disclosure
-  - Third-party AI providers
-  - Whether the resource can be used without AI
-  - Whether the model trains on user data
-  - Whether data is retained
-- Uses badge styling to represent status values such as Yes, No, Partial, Unclear, and No Data Found
-- Includes a simple filtering setup for the main table categories
+## Dashboards
 
-## Project structure
+| Dashboard | Folder | Purpose |
+| --- | --- | --- |
+| Vendor descriptions and AI types | [`vendor-tool-description-type-table`](vendor-tool-description-type-table/) | Shows a vendor, AI tool, access link, tool description, and AI type(s). |
+| Functionality and governance | [`vendor-tool-functionality-policy-thirdpartydisclosure-datatraining-retention`](vendor-tool-functionality-policy-thirdpartydisclosure-datatraining-retention/) | Shows AI functionality, policy links, third-party usage, providers, and data-training/retention criteria. |
 
-- [index.html](index.html) — main HTML entry point
-- [demo.js](demo.js) — DataTables setup, Google Sheets load logic, and row transformation
-- [demo.css](demo.css) — styling for the dashboard layout and badges
-- [expanded2026/index.html](expanded2026/index.html) — alternate/expanded version of the dashboard
-- [expanded2026/demo.js](expanded2026/demo.js) — expanded dashboard logic and field handling
-- [expanded2026/demo.css](expanded2026/demo.css) — styling for the expanded version
+Both dashboards share the formatting helpers in [`demo-utils.js`](demo-utils.js).
 
-## Data flow
+## Repository structure
 
-The JavaScript fetches CSV data from a Google Sheet and parses it with Papa Parse. Each row is normalized into object properties that match the DataTable columns, then rendered as HTML with badges and labels.
-
-Example fields include:
-
-- `displayName`
-- `productName`
-- `aiTypes`
-- `thirdPartyAIUsage`
-- `thirdPartyAIProviders`
-- `useResourceWithoutAI`
-- `modelTrainOnData`
-- `dataRetained`
-
-## Recent fixes and improvements
-
-We updated the data handling so fields that are single string values are treated as strings rather than arrays. This avoided runtime errors caused by calling `.map()` on a string.
-
-The fixed fields include:
-
-- `thirdPartyAIUsage`
-- `useResourceWithoutAI`
-- `dataRetained`
-
-The logic still preserves the same badge-color behavior:
-
-- Yes → primary color
-- No → danger color
-- Partial → info color
-- Unclear → warning color
-- No Data Found → success/info styling depending on the case
-- default values fall back to a neutral secondary style
-
-## How to run
-
-Open the project in a browser from the root folder or the expanded dashboard folder. Because the page reads from Google Sheets, it should be served over a local web server or opened in a browser with the same origin restrictions in mind.
-
-A simple local server can be used if needed, such as:
-
-```bash
-python3 -m http.server
+```text
+making-ai-visible/
+├── demo-utils.js
+├── vendor-tool-description-type-table/
+│   ├── index.html
+│   ├── demo.js
+│   └── demo.css
+└── vendor-tool-functionality-policy-thirdpartydisclosure-datatraining-retention/
+    ├── index.html
+    ├── demo.js
+    └── demo.css
 ```
 
-Then open the relevant HTML page in the browser.
+## Prepare a spreadsheet
 
-## Notes
+### 1. Create or copy a sheet
 
-This repository is intentionally lightweight and meant for dashboard prototyping and data presentation. It is a practical example of combining DataTables, Google Sheets, and UI badges for a policy/accountability review workflow.
+Create one sheet with a tab containing the vendor records. Use this repository's existing columns or deliberately adapt the JavaScript field names described below.
+
+Keep the first row as the header row. Papa Parse uses these headers as keys, and all column matching is case-sensitive.
+
+For the **vendor descriptions and AI types** dashboard, use these headers:
+
+| Header | Example |
+| --- | --- |
+| `Display Name` | Example University Libraries |
+| `Product Name (with Access Link)` | Two lines: tool name, then `https://example.edu/tool` |
+| `Tool Description` | A plain-text description |
+| `AI Type(s)` | `Generative, Summarization` |
+
+For the **functionality and governance** dashboard, use these headers:
+
+| Header | Example |
+| --- | --- |
+| `Database Vendor / Publisher` | Example Vendor |
+| `AI Tool Name (with Access Link)` | Two lines: tool name, then `https://example.edu/tool` |
+| `AI Functionality` | `Generative, Recommender` |
+| `AI Policy & Documentation Links` | Two lines: link label, then `https://vendor.example/policy` |
+| `Third Party AI Usage Disclosure` | `Yes`, `No`, `Unclear`, `Not Used`, `No Data Found`, or `Not Applicable` |
+| `Third Party AI Provider(s)` | Provider names |
+| `Can I use this resource without using AI? (Beta)` | `Yes`, `No`, `Partial`, `Unclear`, or `No Data Found` |
+| `Does the model train on my data?` | `Yes`, `No`, `Partial`, `Unclear`, or `No Data Found` |
+| `Is my data retained?` | `Yes`, `No`, `Partial`, `Unclear`, or `No Data Found` |
+
+### 2. Publish or share the sheet
+
+The dashboards use a public CSV export URL, so the spreadsheet must be:
+
+- Published on the web, or
+- Shared with viewer access to everyone who needs to open the dashboard
+
+To find the spreadsheet ID, open the sheet and copy the value between `/d/` and `/edit`:
+
+```text
+https://docs.google.com/spreadsheets/d/SPREADSHEET_ID/edit
+```
+
+Use an exact sheet tab name in the CSV URL. Spaces and other characters in a sheet name must be URL-encoded.
+
+The CSV format is:
+
+```text
+https://docs.google.com/spreadsheets/d/SPREADSHEET_ID/gviz/tq?tqx=out:csv&sheet=SHEET_NAME
+```
+
+For example:
+
+```text
+https://docs.google.com/spreadsheets/d/abc123/gviz/tq?tqx=out:csv&sheet=Vendors
+```
+
+Test the URL in a browser before changing the project. It should download or display CSV rather than an HTML sign-in page.
+
+## Replicate the dashboard for an institution
+
+### 1. Copy the repository
+
+Fork or clone this repository into the institution's GitHub organization:
+
+```bash
+git clone https://github.com/YOUR-ORGANIZATION/making-ai-visible.git
+cd making-ai-visible
+```
+
+Keep at least one copy of the two dashboard folders. You can also rename a dashboard folder to match the institution's site structure.
+
+### 2. Replace the spreadsheet URL
+
+In the selected dashboard's [`demo.js`](vendor-tool-description-type-table/demo.js) or [`demo.js`](vendor-tool-functionality-policy-thirdpartydisclosure-datatraining-retention/demo.js), replace the `var url = ...` value:
+
+```javascript
+var url =
+  'https://docs.google.com/spreadsheets/d/SPREADSHEET_ID/gviz/tq?tqx=out:csv&sheet=Vendors';
+```
+
+Remove or replace the optional `accountability-dashboard` URL override if it refers to a private Sheets API endpoint. It contains credentials and organization-specific identifiers and should not be reused. For a public or published spreadsheet, use the public CSV URL instead.
+
+### 3. Match the spreadsheet headers
+
+The row mapping in `demo.js` connects spreadsheet headers to table fields. If the institution changes a header, update both values in the mapping.
+
+For example:
+
+```javascript
+displayName: TableDemoUtils.escapeHtml(row['Display Name'] || ''),
+```
+
+Changing the column title in Google Sheets requires changing `'Display Name'` to the new exact header. The DataTable property (`displayName`) can remain unchanged unless the table column is also changed.
+
+To add a field:
+
+1. Add a spreadsheet header.
+2. Add the value to the `rows` mapping in `demo.js`.
+3. Add a matching DataTable column object in `createTableColumns()`.
+4. Optionally add a badge or link formatter.
+
+### 4. Add or remove status badge values
+
+Badge styles are defined in the row mapping as label-to-Bootstrap-class objects. For example:
+
+```javascript
+aiTypes: TableDemoUtils.formatBadges(row['AI Type(s)'], {
+  'Generative': 'bg-secondary',
+  'Summarization': 'bg-info text-dark',
+  'Recommender': 'bg-success'
+}),
+```
+
+Add new labels to the object for institution-specific values. Labels not listed there use `bg-secondary` by default.
+
+Use [`demo-utils.js`](demo-utils.js) for plain text, links, or badge formatting instead of duplicating HTML-generation code.
+
+### 5. Update labels and filters
+
+To change column titles, edit `createTableColumns()` in `demo.js`.
+
+To change filter buttons in the governance dashboard:
+
+- Update the button text and `data-filter-value` values in its [`index.html`](vendor-tool-functionality-policy-thirdpartydisclosure-datatraining-retention/index.html).
+- Update `activeFilters` and `matchesGovernanceFilter()` if a new filter group or rule is needed.
+- Keep filter values consistent with the exact spreadsheet text.
+
+### 6. Customize the page and styles
+
+Edit the institution name and introductory content in `index.html`. Edit `demo.css` in the selected dashboard folder to adjust layout, table behavior, and badge appearance.
+
+Do not change the shared utility script unless the change should apply to every dashboard.
+
+## Run locally
+
+From the repository root, start a local HTTP server:
+
+```bash
+python3 -m http.server 4173
+```
+
+Then open:
+
+- <http://localhost:4173/vendor-tool-description-type-table/index.html>
+- <http://localhost:4173/vendor-tool-functionality-policy-thirdpartydisclosure-datatraining-retention/index.html>
+
+Use a local server rather than opening `index.html` directly with `file://`, as browser security rules can affect script and fetch behavior.
+
+## Deploy
+
+The dashboards can be hosted by GitHub Pages or any static web host.
+
+For GitHub Pages:
+
+1. Push the repository to GitHub.
+2. Open **Settings > Pages**.
+3. Select the branch and root folder as the publishing source.
+4. Save and open the generated Pages URL.
+
+For example, a dashboard will usually be available at:
+
+```text
+https://YOUR-ORGANIZATION.github.io/making-ai-visible/vendor-tool-description-type-table/
+```
+
+Keep `demo-utils.js` at the repository root because the two `index.html` files load it with `../demo-utils.js`.
+
+## Spreadsheet maintenance
+
+- Keep headers exact and unchanged unless `demo.js` is updated.
+- Keep one record per spreadsheet row.
+- Separate repeated badge categories with commas.
+- Put linked names and URLs on adjacent lines for the link formatters.
+- Check for blank CSV lines and extra header whitespace.
+- Test every change in an incognito/private browser window to confirm no cached or signed-in Google response differs from public visitors.
+
+## Data and privacy
+
+Only use values and links appropriate for public publication. Verify the spreadsheet sharing settings and avoid placing restricted, personal, or licensed information in a publicly accessible sheet. Review institutional privacy, accessibility, and copyright requirements before publishing a local or external copy.
