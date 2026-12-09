@@ -1,4 +1,5 @@
-# Making AI Visible: An Adaptable Dashboard Toolkit for Libraries
+# Making AI Visible: An Adaptable Toolkit using Google Sheets and DataTables
+*An adaptable toolkit for creating and maintaining searchable and easily maintained interactive tables.*
 
 This repository contains lightweight, DataTables-based dashboards that promote transparency around AI tools and vendors in libraries. The dashboards retrieve data from Google Sheets and display it in searchable, filterable tables with visual badges.
 
@@ -6,13 +7,13 @@ This framework can be adapted for other library initiatives, as demonstrated by 
 
 Centralizing data in Google Sheets simplifies content management, allowing updates to be made in one place without manually editing LibGuides or library webpages.
 
-The dashboards use lightweight web technologies, including HTML, CSS, JavaScript, jQuery, Bootstrap, DataTables, and Papa Parse, without requiring a JavaScript application framework or complex build process.
+The dynamic tables or "dashboards" use lightweight web technologies, including HTML, CSS, JavaScript, jQuery, Bootstrap, DataTables, and Papa Parse, without requiring a JavaScript application framework or complex build process.
 
 ## About the Making AI Visible Initiative
 
-These dashboards support the [Making AI Visible: Vendor Policies and Practices initiative](https://library.sjsu.edu/aitools), maintained by the San José State University Library. The initiative documents AI functionality and vendor practices in licensed databases and electronic resources, including user choice, third-party AI providers, data handling, and model training disclosures.
+These tables support the [Making AI Visible: Vendor Policies and Practices initiative](https://library.sjsu.edu/aitools), maintained by the San José State University Library. The initiative documents AI functionality and vendor practices in licensed databases and electronic resources, including user choice, third-party AI providers, data handling, and model training disclosures.
 
-The dashboard is provided for informational purposes and does not imply endorsement by the SJSU Library or San José State University.
+The DataTable is provided for informational purposes and does not imply endorsement by the SJSU Library or San José State University.
 
 ## Project Team
 
