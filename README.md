@@ -264,4 +264,4 @@ Institutions that reuse or adapt these dashboards are encouraged to acknowledge 
 
 ## Acknowledgments
 
-Special thanks to Christina Mune and Mike Meth for their leadership, guidance, and support of the Making AI Visible initiative, and to Nick Szydlowski for his technical consultation on the original DataTables implementation.
+Special thanks to Christina Mune and Mike Meth for their leadership, guidance, and support of the Making AI Visible initiative, and to Nick Szydlowski and Lyna Nguyen for their technical consultation on the original DataTables and Springshare implementation. We also acknowledge the SJSU Library Primo Research Assistant Team, whose [evaluation of Primo Research Assistant](https://scholarworks.sjsu.edu/faculty_rsca/6768/) helped inform the development of the Making AI Visible initiative.
