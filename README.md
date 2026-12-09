@@ -163,39 +163,44 @@ Edit the institution name and introductory content in `index.html`. Edit `demo.c
 
 Do not change the shared utility script unless the change should apply to every dashboard.
 
-## Run locally
-
-From the repository root, start a local HTTP server:
-
-```bash
-python3 -m http.server 4173
-```
-
-Then open:
-
-- <http://localhost:4173/vendor-tool-description-type-table/index.html>
-- <http://localhost:4173/vendor-tool-functionality-policy-thirdpartydisclosure-datatraining-retention/index.html>
-
-Use a local server rather than opening `index.html` directly with `file://`, as browser security rules can affect script and fetch behavior.
-
 ## Deploy
 
-The dashboards can be hosted by GitHub Pages or any static web host.
+The easiest way to publish these dashboards is with GitHub Pages. GitHub hosts the files and provides a public website URL; no web server or command-line setup is required.
 
-For GitHub Pages:
+1. Create or copy this repository in the institution's GitHub account.
+2. Make sure the spreadsheet URL and spreadsheet headers have been updated.
+3. Open the repository on GitHub.
+4. Open **Settings**.
+5. Select **Pages** in the left sidebar.
+6. Under **Build and deployment**, choose **Deploy from a branch**.
+7. Select the branch that contains the finished dashboards and select **/** (root) as the folder.
+8. Select **Save**.
+9. Wait for GitHub to finish deployment, then open the Pages link shown on the Pages settings screen.
 
-1. Push the repository to GitHub.
-2. Open **Settings > Pages**.
-3. Select the branch and root folder as the publishing source.
-4. Save and open the generated Pages URL.
-
-For example, a dashboard will usually be available at:
+For example, a dashboard will usually have a URL similar to:
 
 ```text
 https://YOUR-ORGANIZATION.github.io/making-ai-visible/vendor-tool-description-type-table/
 ```
 
+If you later update the spreadsheet or dashboard files, commit or upload those changes to the selected GitHub branch. GitHub Pages will publish the updated version automatically.
+
 Keep `demo-utils.js` at the repository root because the two `index.html` files load it with `../demo-utils.js`.
+
+## Optional: Preview locally
+
+The dashboards can also be viewed on a local computer before they are published. This is optional and requires opening a terminal and running one command.
+
+```bash
+python3 -m http.server 4173
+```
+
+Run this command from the repository root, then open:
+
+- <http://localhost:4173/vendor-tool-description-type-table/>
+- <http://localhost:4173/vendor-tool-functionality-policy-thirdpartydisclosure-datatraining-retention/>
+
+Stop the local preview by closing the terminal or pressing `Ctrl+C`. This preview is not needed after the dashboards are published through GitHub Pages.
 
 ## Spreadsheet maintenance
 
