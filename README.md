@@ -1,4 +1,4 @@
-# DataTables-based dashboards
+# Making AI Visible: An Adaptable Dashboard Toolkit for Libraries
 
 This repository contains lightweight, DataTables-based dashboards that promote transparency around AI tools and vendors in libraries. The dashboards retrieve data from Google Sheets and display it in searchable, filterable tables with visual badges.
 
