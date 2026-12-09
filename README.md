@@ -1,8 +1,40 @@
-# AI Vendor Accountability Dashboards
+# DataTables-based dashboards
 
-This repository contains lightweight, DataTables-based dashboards for making AI tools and vendors more visible to library staff and users. The dashboards read rows from Google Sheets, normalize the spreadsheet values, and display searchable, filterable, badge-style reports.
+This repository contains lightweight, DataTables-based dashboards that promote transparency around AI tools and vendors in libraries. The dashboards retrieve data from Google Sheets and display it in searchable, filterable tables with visual badges.
 
-The project is framework-free: it uses HTML, CSS, JavaScript, jQuery, Bootstrap, DataTables, and Papa Parse.
+This framework can be adapted for other library initiatives, as demonstrated by a similar implementation in the SJSU Library DEI Accountability Dashboard.
+
+Centralizing data in Google Sheets simplifies content management, allowing updates to be made in one place without manually editing LibGuides or library webpages.
+
+The dashboards use lightweight web technologies, including HTML, CSS, JavaScript, jQuery, Bootstrap, DataTables, and Papa Parse, without requiring a JavaScript application framework or complex build process.
+
+## About the Making AI Visible Initiative
+
+These dashboards support the [Making AI Visible: Vendor Policies and Practices initiative](https://library.sjsu.edu/aitools), maintained by the San José State University Library. The initiative documents AI functionality and vendor practices in licensed databases and electronic resources, including user choice, third-party AI providers, data handling, and model training disclosures.
+
+The initiative helps library users compare how AI features affect research and consider whether AI-generated information should be used and verified critically. The original SJSU dashboard is provided for informational purposes and does not imply endorsement by the SJSU Library or San José State University.
+
+## Project Team
+
+- Sharesly Rodriguez, San José State University Library
+- Alison Throckmorton, San José State University Library
+- Christine Holmes, San José State University Library
+
+## Table of contents
+
+- [About the Making AI Visible Initiative](#about-the-making-ai-visible-initiative)
+- [Project Team](#project-team)
+- [Dashboards](#dashboards)
+- [Live Implementations and Potential Applications](#live-implementations-and-potential-applications)
+- [Repository structure](#repository-structure)
+- [Prepare a spreadsheet](#prepare-a-spreadsheet)
+- [Replicate the dashboard for an institution](#replicate-the-dashboard-for-an-institution)
+- [Deploy](#deploy)
+- [Optional: Preview locally](#optional-preview-locally)
+- [Spreadsheet maintenance](#spreadsheet-maintenance)
+- [Data and privacy](#data-and-privacy)
+- [Citation and Attribution](#citation-and-attribution)
+- [Acknowledgments](#acknowledgments)
 
 ## Dashboards
 
@@ -12,6 +44,13 @@ The project is framework-free: it uses HTML, CSS, JavaScript, jQuery, Bootstrap,
 | Functionality and governance | [`vendor-tool-functionality-policy-thirdpartydisclosure-datatraining-retention`](vendor-tool-functionality-policy-thirdpartydisclosure-datatraining-retention/) | Shows AI functionality, policy links, third-party usage, providers, and data-training/retention criteria. |
 
 Both dashboards share the formatting helpers in [`demo-utils.js`](demo-utils.js).
+
+## Live Implementations and Potential Applications
+
+- [Making AI Visible: Vendor Policies and Practices](https://library.sjsu.edu/aitools) documents AI functionality and vendor practices in SJSU Library databases and electronic resources.
+- [SJSU Library DEI Accountability Dashboard](https://library.sjsu.edu/diversity/dashboard) demonstrates the spreadsheet-driven format for diversity, equity, and inclusion accountability work.
+
+The Google Sheets-driven approach can be adapted for other library initiatives that require transparent, periodically reviewed records. Institutions may replace the data fields and badge categories with subjects such as accessibility practices, open access options, collection priorities, or other policy criteria.
 
 ## Repository structure
 
@@ -183,7 +222,9 @@ For example, a dashboard will usually have a URL similar to:
 https://YOUR-ORGANIZATION.github.io/making-ai-visible/vendor-tool-description-type-table/
 ```
 
-If you later update the spreadsheet or dashboard files, commit or upload those changes to the selected GitHub branch. GitHub Pages will publish the updated version automatically.
+Routine updates to Google Sheets content do not require changes to GitHub or a dashboard redeployment. After the spreadsheet and dashboard URL are configured, published spreadsheet changes are available to the live dashboard when users refresh or reopen the page.
+
+Changes to underlying code, column mappings, labels, filters, or page styling do require a change in GitHub and deployment to the selected branch or hosting service. Keep spreadsheet content updates separate from code or configuration changes.
 
 Keep `demo-utils.js` at the repository root because the two `index.html` files load it with `../demo-utils.js`.
 
@@ -211,6 +252,16 @@ Stop the local preview by closing the terminal or pressing `Ctrl+C`. This previe
 - Check for blank CSV lines and extra header whitespace.
 - Test every change in an incognito/private browser window to confirm no cached or signed-in Google response differs from public visitors.
 
+Routine content updates can be made directly in the spreadsheet. Header renaming or changes to the dashboard's expected fields require corresponding updates in `demo.js`.
+
 ## Data and privacy
 
 Only use values and links appropriate for public publication. Verify the spreadsheet sharing settings and avoid placing restricted, personal, or licensed information in a publicly accessible sheet. Review institutional privacy, accessibility, and copyright requirements before publishing a local or external copy.
+
+## Citation and Attribution
+
+Institutions that reuse or adapt these dashboards are encouraged to acknowledge the original [Making AI Visible initiative](https://library.sjsu.edu/aitools) and link to this [GitHub repository](https://github.com/sjsu-library/making-ai-visible).
+
+## Acknowledgments
+
+Christina Mune provided strategic guidance and administrative support. Mike Meth provided institutional leadership and support. Nick Szydlowski consulted on the original DataTables implementation. The SJSU Library Anti-Racism Assessment Group contributed to the [DEI Accountability Dashboard](https://library.sjsu.edu/diversity/dashboard), a related implementation of this spreadsheet-driven approach.
