@@ -110,7 +110,7 @@ var url =
   'https://docs.google.com/spreadsheets/d/SPREADSHEET_ID/gviz/tq?tqx=out:csv&sheet=Vendors';
 ```
 
-Remove or replace the optional `accountability-dashboard` URL override if it refers to a private Sheets API endpoint. It contains credentials and organization-specific identifiers and should not be reused. For a public or published spreadsheet, use the public CSV URL instead.
+
 
 ### 3. Match the spreadsheet headers
 
