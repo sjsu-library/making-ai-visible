@@ -258,10 +258,11 @@ Routine content updates can be made directly in the spreadsheet. Header renaming
 
 Only use values and links appropriate for public publication. Verify the spreadsheet sharing settings and avoid placing restricted, personal, or licensed information in a publicly accessible sheet. Review institutional privacy, accessibility, and copyright requirements before publishing a local or external copy.
 
+
 ## Citation and Attribution
 
-Institutions that reuse or adapt these dashboards are encouraged to acknowledge the original [Making AI Visible initiative](https://library.sjsu.edu/aitools).
+We welcome the reuse and adaptation of these dashboards by other libraries and institutions. If you find this resource helpful, feel free to give a shout-out to the [Making AI Visible initiative](https://library.sjsu.edu/aitools) at San José State University Library.
 
 ## Acknowledgments
 
-Special thanks to Christina Mune and Mike Meth for their leadership, guidance, and support of the Making AI Visible initiative, and to Nick Szydlowski and Lyna Nguyen for their technical consultation on the original DataTables and Springshare implementation. We also acknowledge the SJSU Library Primo Research Assistant Team, whose [evaluation of Primo Research Assistant](https://scholarworks.sjsu.edu/faculty_rsca/6768/) helped inform the development of the Making AI Visible initiative.
+Special thanks to Christina Mune and Mike Meth for their leadership, guidance, and support of the Making AI Visible initiative. Thanks  to Nick Szydlowski and Lyna Nguyen for their technical consultation on the original DataTables and Springshare implementation. We also acknowledge the SJSU Library Primo Research Assistant Team, whose [evaluation of Primo Research Assistant](https://scholarworks.sjsu.edu/faculty_rsca/6768/) helped inform the development of the Making AI Visible initiative.
