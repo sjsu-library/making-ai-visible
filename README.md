@@ -38,10 +38,10 @@ The dashboard is provided for informational purposes and does not imply endorsem
 
 ## Dashboards
 
-| Dashboard | Folder | Purpose |
-| --- | --- | --- |
-| Vendor descriptions and AI types | [`vendor-tool-description-type-table`](vendor-tool-description-type-table/) | Shows a vendor, AI tool, access link, tool description, and AI type(s). |
-| Functionality and governance | [`vendor-tool-functionality-policy-thirdpartydisclosure-datatraining-retention`](vendor-tool-functionality-policy-thirdpartydisclosure-datatraining-retention/) | Shows AI functionality, policy links, third-party usage, providers, and data-training/retention criteria. |
+| Dashboard | Source Code | Live Dashboard | Purpose |
+| --- | --- | --- | --- |
+| Vendor descriptions and AI types | [View source](vendor-tool-description-type-table/) | [View dashboard](https://library.sjsu.edu/explore-ai-tools) | Shows vendors, AI tools, access links, tool descriptions, and AI types. |
+| Functionality and governance | [View source](vendor-tool-functionality-policy-thirdpartydisclosure-datatraining-retention/) | [View dashboard](https://library.sjsu.edu/aitools) | Shows AI functionality, policy links, third-party providers, model training, and data retention practices. |
 
 Both dashboards share the formatting helpers in [`demo-utils.js`](demo-utils.js).
 
