@@ -144,21 +144,9 @@ $(document).ready(function () {
   //this function creates the datatable and selects configuration options
   var oTable = $('#data-table-container').DataTable({
     responsive: true,
-    autoWidth: false,
     scrollY: '700px',
-    scrollX: true,
-    scrollCollapse: true,
     buttons: [],
     pageLength: 100,
-    // ensure DataTables allocates a wider width for the Tool Description column (index 2)
-    columnDefs: [
-      { targets: 0, width: '12%' }, // Vendor
-      { targets: 1, width: '18%' }, // AI Tool
-  
-      { targets: 3, width: '10%' }, // AI Types
-      { targets: 4, width: '10%' }, // Policy Links
-      { targets: 5, width: '10%' }  // Ethics Categories
-    ],
     //get the data via AJAX from Google Sheets
     ajax: function (data, callback) {
       fetch(url)
@@ -168,135 +156,48 @@ $(document).ready(function () {
 
           // Map CSV headers -> your field names used in createTableColumns()
           const rows = (parsed.data || []).map(row => ({
-            displayName: row['Database Vendor / Publisher'] || '',
-            productName: (function(){
-              var raw = row['AI Tool Name (with Access Link)'] || '';
-              if(!raw) return '';
-              var lines = raw.split(/\r?\n/).map(function(l){ return l.trim(); }).filter(function(l){ return l.length > 0; });
-              var items = [];
-              for(var i = 0; i < lines.length; i += 2) {
-                var name = lines[i];
-                var url = lines[i+1] || '';
-                // If the pair is reversed (first is URL), swap
-                if(url && !/^https?:\/\//i.test(url) && /^https?:\/\//i.test(name)) {
-                  url = name;
-                  name = lines[i+1] || url;
-                }
-                if(url) {
-                  items.push("<a target='_blank' rel='noopener noreferrer' href='" + url + "'>" + name + "</a>");
-                } else {
-                  if(/^https?:\/\//i.test(name)) {
-                    items.push("<a target='_blank' rel='noopener noreferrer' href='" + name + "'>" + name + "</a>");
-                  } else {
-                    items.push(name);
-                  }
-                }
-              }
-              return items.join('<br><br>');
-            })(),
-            aiTypes: row['AI Functionality'] ? row['AI Functionality'].split(',').map(function(type) {
-              var t = type.trim();
-              var colorClass = '';
-              switch (t) {
-                case 'Search Interpretation': colorClass = 'bg-primary'; break;
-                case 'Recommender': colorClass = 'bg-success'; break;
-                case 'Generative': colorClass = 'bg-secondary'; break;
-                case 'Hybrid': colorClass = 'bg-warning text-dark'; break;
-                case 'Summarization': colorClass = 'bg-info text-dark'; break;
-                case 'Classification': colorClass = 'bg-danger'; break;
-                case 'Predictive': colorClass = 'bg-light text-dark'; break;
-                case 'Hybrid': colorClass = 'bg-light text-dark'; break;
-                case 'Accessibility': colorClass = 'bg-light text-dark'; break;
-                default: colorClass = 'bg-light text-dark';
-              }
-              return "<span style='margin-bottom: 2px' class='badge rounded-pill " + colorClass + "'>" + t + "</span>";
-            }).join('<br>') : '',
-            aiPolicyAndDocumentationLinks: (function(){
-              var raw = row['AI Policy & Documentation Links'] || '';
-              if(!raw) return '';
-              var lines = raw.split(/\r?\n/).map(function(l){ return l.trim(); }).filter(function(l){ return l.length > 0; });
-              var items = [];
-              for(var i = 0; i < lines.length; i += 2) {
-                var name = lines[i];
-                var url = lines[i+1] || '';
-                // If the pair is reversed (first is URL), swap
-                if(url && !/^https?:\/\//i.test(url) && /^https?:\/\//i.test(name)) {
-                  url = name;
-                  name = lines[i+1] || url;
-                }
-                if(url) {
-                  items.push("<a target='_blank' rel='noopener noreferrer' href='" + url + "'>" + name + "</a>");
-                } else {
-                  if(/^https?:\/\//i.test(name)) {
-                    items.push("<a target='_blank' rel='noopener noreferrer' href='" + name + "'>" + name + "</a>");
-                  } else {
-                    items.push(name);
-                  }
-                }
-              }
-              return items.join('<br><br>');
-            })(),
-            thirdPartyAIUsage: (function () {
-              var value = row['Third Party AI Usage Disclosure'] || '';
-              var c = value.trim();
-              if (!c) return '';
-
-              var cls = '';
-              if (c === 'Yes') cls = 'bg-success';
-              else if (c === 'Unclear') cls = 'bg-danger';
-              else if (c === 'Not Used') cls = 'bg-primary';
-              else if (c === 'No Data Found') cls = 'bg-info text-dark';
-              else if (c === 'Not Applicable') cls = 'bg-warning text-dark';
-              else cls = 'bg-secondary';
-
-              return "<span style='margin-bottom: 2px' class='badge rounded-pill " + cls + "'>" + c + "</span>";
-            })(),
-            thirdPartyAIProviders: row['Third Party AI Provider(s)'] || '',
-            useResourceWithoutAI: (function () {
-              var value = row['Can I use this resource without using AI? (Beta)'] || '';
-              var c = value.trim();
-              if (!c) return '';
-
-              var cls = '';
-              if (c === 'Yes') cls = 'bg-success';
-              else if (c === 'No Data Found') cls = 'bg-primary';
-              else if (c === 'No') cls = 'bg-danger';
-              else if (c === 'Partial') cls = 'bg-info text-dark';
-              else if (c === 'Unclear') cls = 'bg-warning text-dark';
-              else cls = 'bg-secondary';
-
-              return "<span style='margin-bottom: 2px' class='badge rounded-pill " + cls + "'>" + c + "</span>";
-            })(),
-            modelTrainOnData: (function () {
-              var value = row['Does the model train on my data?'] || '';
-              var c = value.trim();
-              if (!c) return '';
-
-              var cls = '';
-              if (c === 'Yes') cls = 'bg-primary';
-              else if (c === 'No Data Found') cls = 'bg-success';
-              else if (c === 'No') cls = 'bg-danger';
-              else if (c === 'Partial') cls = 'bg-info text-dark';
-              else if (c === 'Unclear') cls = 'bg-warning text-dark';
-              else cls = 'bg-secondary';
-
-              return "<span style='margin-bottom: 2px' class='badge rounded-pill " + cls + "'>" + c + "</span>";
-            })(),
-            dataRetained: (function () {
-              var value = row['Is my data retained?'] || '';
-              var c = value.trim();
-              if (!c) return '';
-
-              var cls = '';
-              if (c === 'Yes') cls = 'bg-primary';
-              else if (c === 'No Data Found') cls = 'bg-success';
-              else if (c === 'No') cls = 'bg-danger';
-              else if (c === 'Partial') cls = 'bg-info text-dark';
-              else if (c === 'Unclear') cls = 'bg-warning text-dark';
-              else cls = 'bg-secondary';
-
-              return "<span style='margin-bottom: 2px' class='badge rounded-pill " + cls + "'>" + c + "</span>";
-            })(),
+            displayName: TableDemoUtils.escapeHtml(row['Database Vendor / Publisher'] || ''),
+            productName: TableDemoUtils.formatLinkedPairs(row['AI Tool Name (with Access Link)']),
+            aiTypes: TableDemoUtils.formatBadges(row['AI Functionality'], {
+              'Search Interpretation': 'bg-primary',
+              'Recommender': 'bg-success',
+              'Generative': 'bg-secondary',
+              'Hybrid': 'bg-warning text-dark',
+              'Summarization': 'bg-info text-dark',
+              'Classification': 'bg-danger',
+              'Predictive': 'bg-light text-dark',
+              'Accessibility': 'bg-light text-dark'
+            }),
+            aiPolicyAndDocumentationLinks: TableDemoUtils.formatLinkedPairs(row['AI Policy & Documentation Links']),
+            thirdPartyAIUsage: TableDemoUtils.formatBadge(row['Third Party AI Usage Disclosure'], {
+              'Yes': 'bg-success',
+              'Unclear': 'bg-danger',
+              'Not Used': 'bg-primary',
+              'No Data Found': 'bg-info text-dark',
+              'Not Applicable': 'bg-warning text-dark'
+            }),
+            thirdPartyAIProviders: TableDemoUtils.escapeHtml(row['Third Party AI Provider(s)'] || ''),
+            useResourceWithoutAI: TableDemoUtils.formatBadge(row['Can I use this resource without using AI? (Beta)'], {
+              'Yes': 'bg-success',
+              'No Data Found': 'bg-primary',
+              'No': 'bg-danger',
+              'Partial': 'bg-info text-dark',
+              'Unclear': 'bg-warning text-dark'
+            }),
+            modelTrainOnData: TableDemoUtils.formatBadge(row['Does the model train on my data?'], {
+              'Yes': 'bg-primary',
+              'No Data Found': 'bg-success',
+              'No': 'bg-danger',
+              'Partial': 'bg-info text-dark',
+              'Unclear': 'bg-warning text-dark'
+            }),
+            dataRetained: TableDemoUtils.formatBadge(row['Is my data retained?'], {
+              'Yes': 'bg-primary',
+              'No Data Found': 'bg-success',
+              'No': 'bg-danger',
+              'Partial': 'bg-info text-dark',
+              'Unclear': 'bg-warning text-dark'
+            }),
           }));
 
           callback({ data: rows });
@@ -315,6 +216,7 @@ $(document).ready(function () {
       filterButtons();
       setupFilterButtons();
       updateToolsCount();
+      oTable.columns.adjust().responsive.recalc();
     },
     //this functionruns after each row is created - used here to add CSS classes for styling based on cell content
     'createdRow': function (row, data, dataIndex) {
@@ -329,6 +231,10 @@ $(document).ready(function () {
   });
 
   $(window).on('load', function () {
+    oTable.columns.adjust().responsive.recalc();
+  });
+
+  $(window).on('resize', function () {
     oTable.columns.adjust().responsive.recalc();
   });
 
